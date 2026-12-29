@@ -1,8 +1,7 @@
 // The parts under the command line: errors, paths, archives, finding apps, and making the folder.
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, utimesSync } from "node:fs";
-import { mkdir, mkdtemp, readFile, readdir, rename, rm, stat, symlink, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { mkdir, readFile, readdir, rename, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { dirname, join, win32 } from "node:path";
 import { test } from "node:test";
 import { archiveStamp, findApps, openClient } from "../src/host/app.js";
@@ -12,17 +11,11 @@ import { fail, isExpected } from "../src/host/errors.js";
 import { isInside } from "../src/host/paths.js";
 import { readPlugin } from "../src/host/plugins.js";
 import { PROBES } from "../src/runtime/selectors.js";
-import { clientFiles, DAMAGE_KINDS, makeAsar, makeHome, makePlugin, PAGE } from "./helpers.js";
+import { clientFiles, DAMAGE_KINDS, makeAsar, makeFolder, makeHome, makePlugin, openFor, PAGE } from "./helpers.js";
 
 const CLIENT = "apps/server/dist/client";
 const RECORD = "sidegraft-build.json";
 const text = (...path) => readFile(join(...path), "utf8");
-
-async function makeFolder(t) {
-  const folder = await mkdtemp(join(tmpdir(), "sidegraft-test-"));
-  t.after(() => rm(folder, { recursive: true, force: true }));
-  return folder;
-}
 
 /** An app, and a way to build it with the given plugins. */
 async function makeBuild(t, options) {
@@ -66,8 +59,7 @@ test("asar: files kept beside the archive", async (t) => {
   const folder = await makeFolder(t);
   const path = join(folder, "app.asar");
   await writeFile(path, makeAsar({ "a/b.txt": "hello" }, { unpacked: ["a/b.txt"] }));
-  const archive = await openAsar(path);
-  t.after(archive.close);
+  const archive = await openFor(t, path);
   const read = () => archive.read(archive.lookup(["a", "b.txt"]), ["a", "b.txt"]);
   await assert.rejects(read, /cannot be read.*try again/);
   await mkdir(join(`${path}.unpacked`, "a"), { recursive: true });
@@ -324,8 +316,7 @@ test("build: only folders with Sidegraft's record are its own", async (t) => {
 test("asar: two names that Macs and Windows take for one are refused", async (t) => {
   const path = join(await makeFolder(t), "app.asar");
   await writeFile(path, makeAsar({ "a/X.js": "1", "a/x.js": "2", "b/X.js": "3" }));
-  const archive = await openAsar(path);
-  t.after(archive.close);
+  const archive = await openFor(t, path);
   assert.throws(() => archive.list(["a"]), /two files called/);
   assert.equal(archive.list(["b"]).length, 1);
 });

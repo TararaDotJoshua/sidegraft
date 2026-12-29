@@ -1,23 +1,19 @@
 import assert from "node:assert/strict";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { test } from "node:test";
 import { isSafeName, openAsar } from "../src/host/asar.js";
 import { unzip } from "../src/host/zip.js";
-import { makeAsar, makeZip } from "./helpers.js";
+import { makeAsar, makeFolder, makeZip, openFor } from "./helpers.js";
 
 async function saved(t, data) {
-  const folder = await mkdtemp(join(tmpdir(), "sidegraft-test-"));
-  t.after(() => rm(folder, { recursive: true, force: true }));
-  const path = join(folder, "app.asar");
+  const path = join(await makeFolder(t), "app.asar");
   await writeFile(path, data);
   return path;
 }
 
 test("asar: lists and reads files", async (t) => {
-  const archive = await openAsar(await saved(t, makeAsar({ "a/b.txt": "hello", "a/c/d.txt": "deep", "e.txt": "no" })));
-  t.after(archive.close);
+  const archive = await openFor(t, await saved(t, makeAsar({ "a/b.txt": "hello", "a/c/d.txt": "deep", "e.txt": "no" })));
   const files = archive.list(["a"]);
   assert.deepEqual(files.map(([name]) => name), ["b.txt", "c/d.txt"]);
   assert.equal((await archive.read(files[1][1], ["a", "c", "d.txt"])).toString(), "deep");
@@ -41,8 +37,7 @@ test("asar: says what is wrong with a damaged archive", async (t) => {
 });
 
 test("asar: reads only regular files with safe names", async (t) => {
-  const archive = await openAsar(await saved(t, makeAsar({ "a/b.txt": "hello" }, { damage: "link" })));
-  t.after(archive.close);
+  const archive = await openFor(t, await saved(t, makeAsar({ "a/b.txt": "hello" }, { damage: "link" })));
   for (const parts of [["a"], ["odd"], ["gone"]]) await assert.rejects(archive.read(archive.lookup(parts), parts), /not a regular file/);
   const node = archive.lookup(["a", "b.txt"]);
   for (const parts of [[], ["..", "b.txt"], ["a/b.txt"]]) await assert.rejects(archive.read(node, parts), /unsafe name/);

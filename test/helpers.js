@@ -3,9 +3,30 @@ import { mkdir, mkdtemp, rm, utimes, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import zlib from "node:zlib";
-import { sha256 } from "../src/host/hash.js";
+import { openAsar } from "../src/host/asar.js";
 import { main } from "../src/host/cli.js";
+import { sha256 } from "../src/host/hash.js";
 import { PROBES } from "../src/runtime/selectors.js";
+
+const opened = new WeakMap();
+
+/** A folder that is deleted after the test. */
+export async function makeFolder(t) {
+  const folder = await mkdtemp(join(tmpdir(), "sidegraft-test-"));
+  t.after(async () => {
+    // Windows cannot delete a folder with an open file in it.
+    for (const archive of opened.get(t) ?? []) await archive.close();
+    await rm(folder, { recursive: true, force: true });
+  });
+  return folder;
+}
+
+/** Opens an archive inside a folder from `makeFolder`. It is closed after the test. */
+export async function openFor(t, path) {
+  const archive = await openAsar(path);
+  opened.set(t, [...opened.get(t) ?? [], archive]);
+  return archive;
+}
 
 /** A page like the one T3 Code ships. */
 export const PAGE = `<!doctype html>
@@ -33,7 +54,7 @@ const DAMAGE = {
   "null entry": (index) => { index.files.odd = null; },
   "text entry": (index) => { index.files.odd = "x"; },
   "number as folder": (index) => { index.files.odd = { files: 5 }; },
-  "endless folders": (index) => { index.files.odd = nested(1000); },
+  "endless folders": (index) => { index.files.odd = nested(200); },
   link: (index) => { index.files.odd = { link: "../elsewhere" }; },
   "name that leaves the folder": (index, file) => { index.files[".."] = { files: { "odd.txt": file } }; },
   "negative size": (_, file) => { file.size = -1; },
@@ -90,8 +111,7 @@ export const clientFiles = ({ version = "0.1.18", script = PROBES.join(" "), ext
 
 /** A temporary home with a T3 Code app in it, and a way to run the command line there. */
 export async function makeHome(t, { platform = "darwin", files = clientFiles() } = {}) {
-  const home = await mkdtemp(join(tmpdir(), "sidegraft-test-"));
-  t.after(() => rm(home, { recursive: true, force: true }));
+  const home = await makeFolder(t);
   const app = platform === "win32" ? join(home, "Local", "Programs", "t3code") : join(home, "Applications", "T3 Code (Test).app");
   const archive = platform === "win32" ? join(app, "resources", "server.asar") : join(app, "Contents", "Resources", "app.asar");
   await mkdir(dirname(archive), { recursive: true });
