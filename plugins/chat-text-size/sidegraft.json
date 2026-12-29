@@ -1,0 +1,14 @@
+{
+  "id": "chat-text-size",
+  "name": "Chat text size",
+  "version": "1.0.0",
+  "api": 1,
+  "description": "Sets the size of messages without changing the rest of the interface.",
+  "author": "Sidegraft",
+  "license": "MIT",
+  "main": "main.js",
+  "settings": [
+    { "key": "size", "type": "number", "label": "Message text (px)", "description": "T3 Code's own size is 14 at the default interface size.", "default": 16, "min": 10, "max": 28 },
+    { "key": "lineHeight", "type": "number", "label": "Line height", "default": 1.6, "min": 1.1, "max": 2.4, "step": 0.1 }
+  ]
+}

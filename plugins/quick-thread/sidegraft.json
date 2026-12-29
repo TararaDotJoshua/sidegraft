@@ -1,0 +1,13 @@
+{
+  "id": "quick-thread",
+  "name": "Quick thread",
+  "version": "1.0.0",
+  "api": 1,
+  "description": "Double-click empty space in the sidebar to start a new thread.",
+  "author": "Sidegraft",
+  "license": "MIT",
+  "main": "main.js",
+  "settings": [
+    { "key": "sameProject", "type": "boolean", "label": "Always use the current project", "description": "Like Shift+click on T3 Code's New thread button.", "default": false }
+  ]
+}

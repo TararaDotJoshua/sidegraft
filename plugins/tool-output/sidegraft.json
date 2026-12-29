@@ -1,0 +1,14 @@
+{
+  "id": "tool-output",
+  "name": "Tool output",
+  "version": "1.0.0",
+  "api": 1,
+  "description": "Opens tool calls by itself, so you see their output without clicking. Anything you close stays closed.",
+  "author": "Sidegraft",
+  "license": "MIT",
+  "main": "main.js",
+  "settings": [
+    { "key": "finished", "type": "select", "label": "Finished turns", "description": "T3 Code folds a turn's work away when it ends.", "default": "latest", "options": [{ "value": "latest", "label": "Open the latest one" }, { "value": "all", "label": "Open them all" }, { "value": "none", "label": "Leave them folded" }] },
+    { "key": "thinking", "type": "boolean", "label": "Open thinking too", "default": false }
+  ]
+}

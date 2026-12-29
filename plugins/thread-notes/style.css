@@ -1,0 +1,2 @@
+.thread-note { width: 100%; min-height: 140px; padding: 8px; resize: vertical; color: inherit; background: var(--background, Field); border: 1px solid var(--input, GrayText); border-radius: 8px; }
+.thread-note:focus-visible { outline: 2px solid var(--ring, AccentColor); outline-offset: 1px; }

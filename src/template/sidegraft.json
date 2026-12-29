@@ -1,0 +1,11 @@
+{
+  "id": "PLUGIN_ID",
+  "name": "PLUGIN_ID",
+  "version": "0.1.0",
+  "api": 1,
+  "description": "What this plugin does.",
+  "main": "main.js",
+  "settings": [
+    { "key": "greeting", "type": "text", "label": "Greeting", "default": "Hello" }
+  ]
+}

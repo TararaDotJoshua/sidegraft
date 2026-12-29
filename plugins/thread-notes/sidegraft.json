@@ -1,0 +1,11 @@
+{
+  "id": "thread-notes",
+  "name": "Thread notes",
+  "version": "1.0.0",
+  "api": 1,
+  "description": "A private note for each thread. Notes stay in this browser and are never sent to an agent.",
+  "author": "Sidegraft",
+  "license": "MIT",
+  "main": "main.js",
+  "styles": ["style.css"]
+}

@@ -1,0 +1,7 @@
+.context-ring { display: inline-flex; flex: none; align-items: center; gap: 5px; margin-inline-end: 8px; color: var(--muted-foreground, GrayText); font-size: 12px; font-variant-numeric: tabular-nums; }
+.context-ring[hidden] { display: none; }
+.context-ring svg { width: 16px; height: 16px; transform: rotate(-90deg); }
+.context-ring circle { fill: none; stroke: currentColor; stroke-width: 2.5; }
+.context-ring .track { opacity: 0.25; }
+.context-ring[data-level="high"] { color: var(--warning-foreground, #b45309); }
+.context-ring[data-level="full"] { color: var(--destructive-foreground, #dc2626); }

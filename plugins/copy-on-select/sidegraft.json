@@ -1,0 +1,13 @@
+{
+  "id": "copy-on-select",
+  "name": "Copy on select",
+  "version": "1.0.0",
+  "api": 1,
+  "description": "Copies text in the conversation as soon as you select it. This replaces what is on your clipboard.",
+  "author": "Sidegraft",
+  "license": "MIT",
+  "main": "main.js",
+  "settings": [
+    { "key": "confirm", "type": "boolean", "label": "Say when text was copied", "default": true }
+  ]
+}

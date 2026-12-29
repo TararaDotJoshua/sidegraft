@@ -1,0 +1,15 @@
+{
+  "id": "usage-strip",
+  "name": "Usage strip",
+  "version": "1.0.0",
+  "api": 1,
+  "description": "Keeps every provider's usage limits in view at the bottom of the sidebar.",
+  "author": "Sidegraft",
+  "license": "MIT",
+  "main": "main.js",
+  "styles": ["style.css"],
+  "settings": [
+    { "key": "show", "type": "select", "label": "Show", "default": "left", "options": [{ "value": "left", "label": "What is left" }, { "value": "used", "label": "What is used" }] },
+    { "key": "models", "type": "boolean", "label": "Include limits for single models", "default": false }
+  ]
+}

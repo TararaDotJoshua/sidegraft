@@ -1,0 +1,15 @@
+{
+  "id": "context-ring",
+  "name": "Context ring",
+  "version": "1.0.0",
+  "api": 1,
+  "description": "Brings back the context window ring in the composer.",
+  "author": "Sidegraft",
+  "license": "MIT",
+  "main": "main.js",
+  "styles": ["style.css"],
+  "settings": [
+    { "key": "percent", "type": "boolean", "label": "Show the percentage beside the ring", "default": true },
+    { "key": "warnAt", "type": "number", "label": "Turn amber at (%)", "default": 75, "min": 1, "max": 100 }
+  ]
+}
