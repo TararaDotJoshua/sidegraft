@@ -1,0 +1,32 @@
+name: Something is broken
+description: Sidegraft or one of its plugins does not work as it should
+labels: [bug]
+body:
+  - type: checkboxes
+    attributes:
+      label: Is it Sidegraft?
+      options:
+        - label: The problem goes away with **View > Restore Bundled Frontend**, or it is in the `sidegraft` command.
+          required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+      description: Include the steps that lead to it. Screenshots help, but check them for private chats.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: What does `sidegraft doctor` print?
+      description: It shows folder paths. Remove your user name if you like.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options: [macOS, Windows]
+    validations:
+      required: true

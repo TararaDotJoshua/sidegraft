@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Problem with T3 Code itself
+    url: https://github.com/pingdotgg/t3code/issues
+    about: If it also happens after View > Restore Bundled Frontend, report it to T3 Code.
+  - name: Problem with dither-code
+    url: https://github.com/alextyhwang/dither-code/issues
+    about: dither-code is made by Alex Wang, not by Sidegraft.
+  - name: Security problem
+    url: https://github.com/TararaDotJoshua/sidegraft/security/advisories/new
+    about: Report it privately.

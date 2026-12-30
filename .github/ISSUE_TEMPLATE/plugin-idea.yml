@@ -1,0 +1,20 @@
+name: Plugin idea
+description: Something small you miss in T3 Code
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should it do?
+    validations:
+      required: true
+  - type: input
+    id: declined
+    attributes:
+      label: Has T3 Code turned it down?
+      description: A link to the issue, pull request or post, if there is one.
+  - type: checkboxes
+    attributes:
+      label: Would you like to build it?
+      options:
+        - label: I would like to try.

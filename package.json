@@ -4,7 +4,7 @@
   "description": "Unofficial plugin framework for T3 Code. Runs on top of the installed app, so T3 Code keeps updating underneath it.",
   "type": "module",
   "bin": { "sidegraft": "bin/sidegraft.js" },
-  "files": ["bin", "src", "plugins", "docs", "LICENSE", "NOTICE.md"],
+  "files": ["bin", "src", "plugins", "docs/*.md", "LICENSE", "NOTICE.md"],
   "engines": { "node": ">=20" },
   "scripts": {
     "test": "node --test test/archives.test.js test/autosync.test.js test/build.test.js test/cli.test.js test/dither-code.test.js test/plugins.test.js test/runtime.test.js",
