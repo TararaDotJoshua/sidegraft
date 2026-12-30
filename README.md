@@ -81,7 +81,7 @@ To update Sidegraft itself, run the `npm install` line again, then `sidegraft up
 
 Add any of them with `sidegraft add <name>`.
 
-| Plugin&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What it does | Turned down |
+| Plugin&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What it does | Turned down |
 | :-- | :-- | :-- |
 | [`usage-strip`](plugins/usage-strip) | Every provider's usage limits, always in view in the sidebar | Theo on X: ["No"](https://x.com/theo/status/2122205611156967703) |
 | [`tool-output`](plugins/tool-output) | Opens tool calls by itself, so you see their output | Theo on X: ["No 🙏"](https://x.com/theo/status/2093481823527633071) |
